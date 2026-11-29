@@ -1,0 +1,2 @@
+# Member 2 — Database and analytics
+Own taxi/loading.py, Gold migrations, analytics, verification and benchmark SQL, and PERFORMANCE_REPORT.md. Explain natural versus surrogate keys, affected taxi rebuilds, deterministic same-time company conflict policy and covering indexes. The observed benchmark is on 1,093,671 facts. Verify final snapshot links and review missing taxi IDs and partial-month comparisons. Coordinate integration-test changes with Member 3. Make meaningful reviewed contributions and disclose assistance accurately.
