@@ -1,0 +1,2 @@
+# Member 3 — DevOps and orchestration
+Own pipeline.py, scheduler.py, run-history migration, Docker and Compose, CI, pre-commit, integration tests and TESTING_AND_RECOVERY_REPORT.md. Explain advisory locking, bounded startup retries, interrupted-run reconciliation, transaction boundaries and fixed-delay scheduling. The local recovery and test results are documented; remote CI and actual Git reviews are pending. Coordinate quality gate with Member 1 and schema tests with Member 2. Make meaningful reviewed contributions and disclose assistance accurately.
