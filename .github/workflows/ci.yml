@@ -1,8 +1,11 @@
 name: CI
+
 on: [push, pull_request]
+
 jobs:
   checks:
     runs-on: ubuntu-latest
+
     services:
       postgres:
         image: postgres:16
@@ -10,17 +13,30 @@ jobs:
           POSTGRES_USER: taxi
           POSTGRES_PASSWORD: test_only
           POSTGRES_DB: taxi_test
-        ports: ['5432:5432']
+
+        ports:
+          - 5432
+
         options: >-
-          --health-cmd 'pg_isready -U taxi -d taxi_test'
-          --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      TEST_DATABASE_URL: postgresql://taxi:test_only@localhost:5432/taxi_test
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt
-      - run: ruff check taxi tests --select E9,F63,F7,F82
-      - run: python -m pytest -q
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run lint checks
+        run: ruff check taxi tests --select E9,F63,F7,F82
+
+      - name: Run tests
+        env:
+          TEST_DATABASE_URL: postgresql://taxi:test_only@localhost:${{ job.services.postgres.ports[5432] }}/taxi_test
+        run: python -m pytest -v
